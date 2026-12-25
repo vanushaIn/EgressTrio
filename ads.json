@@ -1,8 +1,8 @@
 {
-  "enabled": false,
+  "enabled": true,
   "label": "РЕКЛАМА",
-  "title": "",
-  "text": "",
+  "title": "EGRESS TRIO · ОБНОВЛЕНИЯ",
+  "text": "Новые версии, исправления и возможности — в GitHub Releases. Следите за обновлениями и узнавайте о новых функциях первыми.",
   "button": "ОТКРЫТЬ",
-  "url": ""
+  "url": "https://github.com/vanushaIn/EgressTrio/releases/latest"
 }
