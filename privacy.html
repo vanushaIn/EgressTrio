@@ -26,7 +26,7 @@
 <body>
 <main>
   <h1>Egress Trio — Политика конфиденциальности</h1>
-  <div class="meta">Дата вступления в силу: 26 декабря 2026 г. · Версия приложения: 1.4.0 и новее</div>
+  <div class="meta">Дата вступления в силу: 26 декабря 2026 г. · Версия приложения: 1.5.0 и новее</div>
   <div class="accent"></div>
 
   <div class="card">
@@ -51,6 +51,7 @@
   <ul>
     <li>выбранный профиль (пресет), настройки автоподключения, размер шрифта, правила обхода VPN и выбранные пакеты приложений;</li>
     <li>рабочие параметры VPN-подключения и ключи/идентификаторы, необходимые для установки туннеля;</li>
+    <li>импортированные вами WireGuard/WARP-конфиги (включая приватный ключ) — они хранятся только в приватной памяти приложения и никуда не отправляются;</li>
     <li>последние строки журнала работы движка в оперативной памяти (кольцевой буфер) — они не записываются на диск автоматически и исчезают при перезапуске процесса;</li>
     <li>список приложений с иконкой в лаунчере — только для экрана выбора приложений в режиме обхода VPN; список не покидает устройство.</li>
   </ul>
@@ -59,7 +60,8 @@
 
   <h2>4. VPN-трафик и Cloudflare WARP</h2>
   <p>При включённом VPN сетевой трафик устройства передаётся по зашифрованному туннелю на VPN-шлюз (включая серверы Cloudflare WARP/MASQUE, используемые движком) и далее выходит в интернет. Разработчик не ведёт логи содержимого трафика и не сопоставляет его с пользователем. Обработка сетевых метаданных на стороне шлюзов и посещаемых сайтов регулируется их собственными политиками конфиденциальности; приложение не контролирует эти сервисы.</p>
-  <p><strong>Регистрация в Cloudflare WARP.</strong> Для подключения через WARP движок автоматически создаёт WARP-идентичность: приложение отправляет на <code>api.devices.cloudflare.com</code> (резервный <code>api.cloudflareclient.com</code>) модель устройства, локаль, случайно сгенерированный серийный номер, публичный ключ WireGuard/MASQUE и служебные данные запроса; Cloudflare также видит IP-адрес соединения. В ответ Cloudflare возвращает WARP device id/токен и параметры подключения, которые хранятся локально в приложении. Эти данные получает Cloudflare, Inc. как поставщик VPN-инфраструктуры; разработчик к ним доступа не имеет и не получает их. Cloudflare обрабатывает такие данные по своей <a href="https://www.cloudflare.com/application/privacypolicy/">Application Privacy Policy</a>. Если вы не хотите передавать эти данные Cloudflare, не подключайтесь к WARP.</p>
+  <p><strong>Play-версия: только импортированные конфиги.</strong> В версии для Google Play приложение не регистрирует WARP-аккаунт и не обращается к API регистрации Cloudflare. Оно использует только обычный WireGuard/WARP <code>.conf</code>, который вы импортировали сами: приватный ключ, публичный ключ сервера, адрес интерфейса, DNS и Endpoint берутся из вашего файла. При подключении устройство устанавливает WireGuard-туннель с указанным вами сервером. Если вы импортировали WARP-конфиг Cloudflare, подключение обслуживает Cloudflare, Inc. по своей <a href="https://www.cloudflare.com/application/privacypolicy/">Application Privacy Policy</a>; разработчик к этому подключению и его данным доступа не имеет. Если вы импортировали конфиг другого WireGuard-сервера, данные обрабатывает его владелец.</p>
+  <p><strong>GitHub-версия.</strong> В отдельной сборке с GitHub встроенные профили «Быстрый», «Маскировка» и «Зарубежный» по-прежнему могут автоматически создавать WARP-идентичность: приложение отправляет на <code>api.devices.cloudflare.com</code> (резервный <code>api.cloudflareclient.com</code>) модель устройства, локаль, случайно сгенерированный серийный номер, публичный ключ WireGuard/MASQUE и служебные данные запроса; Cloudflare также видит IP-адрес соединения. В ответ Cloudflare возвращает WARP device id/токен и параметры подключения, которые хранятся локально в приложении. Эти данные получает Cloudflare, Inc. как поставщик VPN-инфраструктуры; разработчик к ним доступа не имеет и не получает их. Профиль «Свой конфиг» в GitHub-версии, как и в Play-версии, работает без регистрации.</p>
   <p>Egress Trio не является продуктом Cloudflare, Inc., не аффилировано с Cloudflare и не одобрено Cloudflare. Cloudflare, WARP, WARP+, 1.1.1.1 и связанные обозначения являются товарными знаками Cloudflare, Inc. в США и других юрисдикциях; упоминание используется только для обозначения совместимости.</p>
   <p>Приложение не является средством обхода закона и предназначено для защиты соединения и управления маршрутизацией. Пользователь сам отвечает за соблюдение законодательства своей страны.</p>
 
@@ -75,7 +77,7 @@
   <p>Play-версия не запрашивает <code>REQUEST_INSTALL_PACKAGES</code>: установка и обновление выполняются через Google Play. GitHub-версия может запрашивать установку неизвестных приложений только для собственного обновления из GitHub Releases.</p>
 
   <h2>6. Передача данных третьим лицам</h2>
-  <p>Разработчик не получает и не передаёт данные третьим лицам. При использовании VPN-туннеля через Cloudflare WARP данные регистрации и сетевые метаданные обрабатывает Cloudflare, Inc. (см. раздел 4); это необходимо для работы выбранного VPN-шлюза. В Play-версии нет встроенной рекламы и рекламных сетей. Google Play как магазин приложений может обрабатывать технические данные установки и обновлений в соответствии с политикой Google; это происходит на стороне Google, а не приложения.</p>
+  <p>Разработчик не получает и не передаёт данные третьим лицам. В Play-версии нет встроенной рекламы и рекламных сетей, а VPN-трафик идёт только на сервер из импортированного вами конфига (см. раздел 4). В GitHub-версии при использовании встроенных профилей данные регистрации и сетевые метаданные обрабатывает Cloudflare, Inc.; это необходимо для работы выбранного VPN-шлюза. Google Play как магазин приложений может обрабатывать технические данные установки и обновлений в соответствии с политикой Google; это происходит на стороне Google, а не приложения.</p>
   <p>GitHub-версия (распространяется отдельно, не через Google Play) дополнительно обращается к <code>api.github.com</code> для проверки обновлений и к <code>raw.githubusercontent.com</code> для загрузки конфигурации рекламного блока; при этом GitHub получает IP-адрес устройства как обычный интернет-сервис. Рекламный блок в GitHub-версии показывает только карточку с текстом и ссылкой и не содержит рекламных SDK.</p>
 
   <h2>7. Безопасность и хранение</h2>
@@ -89,10 +91,10 @@
 
   <div class="en" lang="en">
     <h1 style="font-size:24px">Privacy Policy (English summary)</h1>
-    <p><strong>Egress Trio does not collect or share personal data.</strong> The Google Play build has no analytics, crash reporting, advertising SDKs, telemetry, or developer-operated servers. VPN settings, split-tunnel rules, the in-memory engine log and the launcher app list stay on the device. A log file is created only when the user explicitly taps “Export logs”; IP addresses, URLs and tokens are redacted before writing, and the user chooses where to share it. VPN traffic is encrypted to the selected gateway (including Cloudflare WARP/MASQUE endpoints used by the engine); we do not log traffic content. The Play build uses no <code>QUERY_ALL_PACKAGES</code> or <code>REQUEST_INSTALL_PACKAGES</code> permissions. Contact: <a href="https://github.com/vanushaIn/EgressTrio/issues">GitHub Issues</a>. Effective date: 26 December 2026.</p>
+    <p><strong>Egress Trio does not collect or share personal data.</strong> The Google Play build has no analytics, crash reporting, advertising SDKs, telemetry, or developer-operated servers. It does not register WARP accounts or call Cloudflare registration APIs: it only connects using a standard WireGuard/WARP <code>.conf</code> imported by the user, with keys, address, DNS and endpoint taken from that file. If the imported config points to a Cloudflare WARP endpoint, Cloudflare processes that connection under its own Application Privacy Policy; if it points to another server, that server's operator does. VPN settings, imported configs, split-tunnel rules, the in-memory engine log and the launcher app list stay on the device. A log file is created only when the user explicitly taps “Export logs”; IP addresses, URLs and tokens are redacted before writing, and the user chooses where to share it. The Play build uses no <code>QUERY_ALL_PACKAGES</code> or <code>REQUEST_INSTALL_PACKAGES</code> permissions. Contact: <a href="https://github.com/vanushaIn/EgressTrio/issues">GitHub Issues</a>. Effective date: 26 December 2026.</p>
   </div>
 
-  <footer>Egress Trio · com.egresstrio · Privacy Policy v1.4.0 · 2026-12-26</footer>
+  <footer>Egress Trio · com.egresstrio · Privacy Policy v1.5.0 · 2026-12-26</footer>
 </main>
 </body>
 </html>
